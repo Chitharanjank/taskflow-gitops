@@ -1,0 +1,41 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: task-service
+spec:
+  replicas: 2
+  selector:
+    matchLabels: {app: task-service}
+  template:
+    metadata:
+      labels: {app: task-service}
+    spec:
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 10001
+      containers:
+        - name: task-service
+          image: task-service
+          ports:
+            - containerPort: 8082
+          env:
+            - name: TASK_DB_URL
+              value: jdbc:postgresql://task-db:5432/taskdb
+            - name: TASK_DB_USER
+              valueFrom: {secretKeyRef: {name: task-db-secret, key: username}}
+            - name: TASK_DB_PASSWORD
+              valueFrom: {secretKeyRef: {name: task-db-secret, key: password}}
+            - name: JWT_SECRET
+              valueFrom: {secretKeyRef: {name: jwt-secret, key: JWT_SECRET}}
+          startupProbe:
+            tcpSocket: {port: 8082}
+            periodSeconds: 5
+            failureThreshold: 36
+          readinessProbe:
+            tcpSocket: {port: 8082}
+          livenessProbe:
+            tcpSocket: {port: 8082}
+            periodSeconds: 20
+          resources:
+            requests: {cpu: 100m, memory: 384Mi}
+            limits: {memory: 768Mi}

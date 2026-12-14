@@ -1,0 +1,11 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+namespace: taskflow
+resources:
+  - postgres.yaml
+  - deployment.yaml
+  - service.yaml
+images:
+  - name: task-service
+    newName: DOCKERHUB_USER/taskflow-app-task-service
+    newTag: REPLACE_WITH_COMMIT_SHA
