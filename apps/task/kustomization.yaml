@@ -7,5 +7,5 @@ resources:
   - service.yaml
 images:
   - name: task-service
-    newName: DOCKERHUB_USER/taskflow-app-task-service
-    newTag: REPLACE_WITH_COMMIT_SHA
+    newName: chitharanjank/taskflow-app-task-service
+    newTag: 84b5be324f12c60bba1170452be1f8c57ad2d654
