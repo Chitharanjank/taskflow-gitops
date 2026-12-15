@@ -7,4 +7,4 @@ resources:
 images:
   - name: frontend
     newName: chitharanjank/taskflow-app-frontend
-    newTag: 3a7052894e9862da0fa82ac30e4d80860000b308
+    newTag: 43b32bfea6351e4de3bc39f3e212f39e3b04c498
